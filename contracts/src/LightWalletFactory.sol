@@ -40,8 +40,8 @@ contract LightWalletFactory is ILightWalletFactory {
         ret = LightWallet(
             payable(
                 new ERC1967Proxy{salt : bytes32(salt)}(
-                address(accountImplementation),
-                abi.encodeCall(LightWallet.initialize, (owner))
+                  address(accountImplementation),
+                  abi.encodeCall(LightWallet.initialize, (owner))
                 )
             )
         );

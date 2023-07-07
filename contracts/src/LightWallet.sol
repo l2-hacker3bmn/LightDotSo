@@ -81,12 +81,16 @@ contract LightWallet is ILightWallet, BaseAccount, TokenCallbackHandler, UUPSUpg
         require(msg.sender == owner || msg.sender == address(this), "only owner");
     }
 
+    /// @param dest The address of the target contract to call.
+    /// @param func The calldata to send to the target contract.
     /// @notice Executes a transaction (called directly from owner, or by entryPoint)
     function execute(address dest, uint256 value, bytes calldata func) external {
         _requireFromEntryPointOrOwner();
         _call(dest, value, func);
     }
 
+    /// @param dest The array of address of the target contract to call.
+    /// @param func The array of calldata to send to the target contract.
     /// @notice Executes a sequence of transactions (called directly from owner, or by entryPoint)
     function executeBatch(address[] calldata dest, bytes[] calldata func) external {
         _requireFromEntryPointOrOwner();
@@ -96,6 +100,8 @@ contract LightWallet is ILightWallet, BaseAccount, TokenCallbackHandler, UUPSUpg
         }
     }
 
+    /// @param hash The hash of the user operation
+    /// @param signature The signature of the user operation
     /// @notice Check if a signature is valid based on the owner's address
     /// Comaptible with ERC1271
     function isValidSignature(bytes32 hash, bytes calldata signature) external view returns (bytes4 magicValue) {
@@ -106,6 +112,7 @@ contract LightWallet is ILightWallet, BaseAccount, TokenCallbackHandler, UUPSUpg
         return bytes4(0xffffffff);
     }
 
+    /// @param anOwner The address of the owner of this account
     /// @notice The _entryPoint member is immutable, to reduce gas consumption.  To upgrade EntryPoint,
     /// a new implementation of SimpleAccount must be deployed with the new EntryPoint address, then upgrading
     /// the implementation by calling `upgradeTo()`
@@ -113,6 +120,7 @@ contract LightWallet is ILightWallet, BaseAccount, TokenCallbackHandler, UUPSUpg
         _initialize(anOwner);
     }
 
+    /// @param anOwner The address of the owner of this account
     /// @notice Sets the owner of this account, and emits an event
     function _initialize(address anOwner) internal virtual {
         owner = anOwner;
@@ -175,5 +183,10 @@ contract LightWallet is ILightWallet, BaseAccount, TokenCallbackHandler, UUPSUpg
     function _authorizeUpgrade(address newImplementation) internal view override {
         (newImplementation);
         _onlyOwner();
+    }
+
+    function supportsInterface(bytes4) public pure override(ILightWallet, TokenCallbackHandler) returns (bool) {
+        return false;
+        // super.supportsInterface(interfaceId);
     }
 }
