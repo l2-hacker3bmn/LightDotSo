@@ -15,6 +15,7 @@
 
 use anyhow::Result;
 use axum::{routing::get, Router};
+use lightdotso_bin::version::{LONG_VERSION, SHORT_VERSION};
 
 async fn health_check() -> &'static str {
     "OK"
@@ -33,6 +34,7 @@ pub async fn start_server() -> Result<()> {
 
 #[tokio::main]
 pub async fn main() -> Result<(), anyhow::Error> {
+    println!("Starting server at {} {}", SHORT_VERSION, LONG_VERSION);
     start_server().await?;
     Ok(())
 }
