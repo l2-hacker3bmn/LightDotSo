@@ -17,13 +17,18 @@
 
 pragma solidity ^0.8.18;
 
+import {Test} from "forge-std/Test.sol";
+
 /// @notice Utility functions for storage
-contract StorageUtils {
-    /// @param _key The location of the uint256 in storage
+contract StorageUtils is Test {
+    /// @param _addr The address of the contract
+    /// @param _slot The location of the bytes32 in storage
     /// @dev Reads a uint256 from storage
-    function readBytes32(bytes32 _key) public view returns (bytes32 val) {
+    function readBytes32(address _addr, bytes32 _slot) public view returns (bytes32 val) {
+        bytes32 storageSlot = vm.load(_addr, _slot);
         assembly {
-            val := sload(_key)
+            mstore(0, storageSlot)
+            val := mload(0)
         }
     }
 }
