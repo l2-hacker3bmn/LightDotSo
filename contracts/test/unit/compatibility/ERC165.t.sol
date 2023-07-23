@@ -26,7 +26,7 @@ contract ERC165UnitTest is BaseTest {
     // -------------------------------------------------------------------------
 
     /// Tests that the account complies w/ ERC-165
-    function test_erc_165() public {
+    function test_erc165() public {
         // Create the account using the factory w/ hash 1, nonce 0
         _testCreateAccountWithNonceZero();
 
