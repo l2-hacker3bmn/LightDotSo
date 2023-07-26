@@ -13,7 +13,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-import { db } from "@lightdotso/prisma";
+import { db } from "@lightdotso/kysely";
 
 export default async function Page() {
   const users = await db.selectFrom("User").selectAll().execute();
@@ -28,3 +28,5 @@ export default async function Page() {
     </main>
   );
 }
+
+export const runtime = "edge";
