@@ -13,7 +13,6 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-import { nextHandler } from "@/server/handler";
-import { appRouter } from "@/routers/app";
+import { appRouter, nextHandler } from "@lightdotso/trpc";
 
 export default nextHandler(appRouter);
