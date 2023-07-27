@@ -14,6 +14,7 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import { db } from "@lightdotso/kysely";
+import { Connect } from "./connect";
 
 export default async function Page() {
   const users = await db.selectFrom("User").selectAll().execute();
@@ -25,6 +26,7 @@ export default async function Page() {
           return <li key={id}>{name}</li>;
         })}
       </ul>
+      <Connect />
     </main>
   );
 }
