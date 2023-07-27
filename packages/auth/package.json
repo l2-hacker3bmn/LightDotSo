@@ -1,0 +1,31 @@
+{
+  "name": "@lightdotso/auth",
+  "version": "0.0.0",
+  "private": false,
+  "homepage": "https://github.com/LightDotSo/LightDotSo",
+  "bugs": {
+    "url": "https://github.com/LightDotSo/LightDotSo/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LightDotSo/LightDotSo.git"
+  },
+  "license": "AGPL-3.0-or-later",
+  "author": "Light, Inc.",
+  "main": "index.ts",
+  "dependencies": {
+    "@lightdotso/prisma": "workspace:*",
+    "@next-auth/prisma-adapter": "0.4.4-canary.81",
+    "next": "^13.4.12",
+    "next-auth": "^4.22.3",
+    "siwe": "^2.1.4"
+  },
+  "devDependencies": {
+    "@lightdotso/tsconfig": "workspace:*",
+    "@types/node": "^20.4.4",
+    "typescript": "^5.1.6"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
