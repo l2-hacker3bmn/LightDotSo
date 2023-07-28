@@ -15,12 +15,15 @@
 
 import { db } from "@lightdotso/kysely";
 import { Connect } from "./connect";
+import { getAuthServerSession } from "@lightdotso/auth";
 
 export default async function Page() {
   const users = await db.selectFrom("User").selectAll().execute();
+  const session = await getAuthServerSession();
 
   return (
     <main className="text-red-500">
+      <pre>{JSON.stringify(session, null, 2)}</pre>
       <ul>
         {users.map(({ id, name }) => {
           return <li key={id}>{name}</li>;
@@ -31,4 +34,4 @@ export default async function Page() {
   );
 }
 
-export const runtime = "edge";
+// export const runtime = "edge";
