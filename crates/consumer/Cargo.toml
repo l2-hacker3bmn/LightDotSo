@@ -17,6 +17,7 @@
   lightdotso-db = { workspace = true }
   lightdotso-indexer = { workspace = true }
   lightdotso-kafka = { workspace = true }
+  lightdotso-notifier = { workspace = true }
   lightdotso-tracing = { workspace = true }
   rdkafka = { workspace = true }
   serde_json = { workspace = true }

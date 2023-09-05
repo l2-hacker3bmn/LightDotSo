@@ -29,3 +29,7 @@ lazy_static! {
 lazy_static! {
     pub static ref ERROR_TRANSACTION: String = "error-transaction".to_string();
 }
+
+lazy_static! {
+    pub static ref NOTIFICATION: String = "notification".to_string();
+}
