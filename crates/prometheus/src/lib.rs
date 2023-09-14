@@ -13,56 +13,8 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-use eyre::Result;
-use once_cell::sync::Lazy;
-use prometheus::{register_gauge_vec, Encoder, GaugeVec, TextEncoder};
-use serde::Deserialize;
-
-#[derive(Deserialize, Debug, Clone)]
-#[serde(rename_all = "camelCase")]
-struct ApiResponse {
-    latest_block_number: i64,
-    latest_indexed_block: i64,
-    last_300_percentage: f64,
-}
-
-const CHAIN_IDS: [u64; 8] = [1, 10, 56, 100, 8453, 42161, 43114, 11155111];
-
-static LATEST_BLOCK_NUMBER: Lazy<GaugeVec> = Lazy::new(|| {
-    register_gauge_vec!("latest_block_number", "Latest Block Number", &["chain_id"]).unwrap()
-});
-
-static LATEST_INDEXED_BLOCK: Lazy<GaugeVec> = Lazy::new(|| {
-    register_gauge_vec!("latest_indexed_block", "Latest Indexed Block", &["chain_id"]).unwrap()
-});
-
-static LAST300_PERCENTAGE: Lazy<GaugeVec> = Lazy::new(|| {
-    register_gauge_vec!("last300_percentage", "Last 300 Percentage", &["chain_id"]).unwrap()
-});
-
-pub async fn metrics_handler() -> axum::response::Html<String> {
-    let encoder = TextEncoder::new();
-    let metric_families = prometheus::gather();
-    let mut buffer = vec![];
-    encoder.encode(&metric_families, &mut buffer).unwrap();
-    axum::response::Html(String::from_utf8_lossy(&buffer).to_string())
-}
-
-pub async fn parse_indexer_metrics() -> Result<()> {
-    for &chain_id in CHAIN_IDS.iter() {
-        let url = format!("http://lightdotso-indexer.internal:3000/{}", chain_id);
-        let data: ApiResponse =
-            reqwest::Client::new().get(&url).send().await?.json::<ApiResponse>().await?;
-
-        LATEST_BLOCK_NUMBER
-            .with_label_values(&[&chain_id.to_string()])
-            .set(data.latest_block_number as f64);
-        LATEST_INDEXED_BLOCK
-            .with_label_values(&[&chain_id.to_string()])
-            .set(data.latest_indexed_block as f64);
-        LAST300_PERCENTAGE
-            .with_label_values(&[&chain_id.to_string()])
-            .set(data.last_300_percentage);
-    }
-    Ok(())
-}
+// use opentelemetry::sdk::metrics::{controllers, processors, selectors};
+pub use opentelemetry_prometheus;
+// use opentelemetry_prometheus::PrometheusExporter;
+// use opentelemetry_sdk::export::metrics::aggregation;
+pub use prometheus;

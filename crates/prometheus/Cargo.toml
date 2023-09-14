@@ -9,12 +9,6 @@
   repository.workspace = true
 
 [dependencies]
-  axum = { workspace = true }
-  chrono = { workspace = true }
-  eyre = { workspace = true }
-  once_cell = { workspace = true }
+  opentelemetry = { workspace = true }
+  opentelemetry-prometheus = { workspace = true }
   prometheus = { workspace = true }
-  reqwest = { workspace = true }
-  serde = { workspace = true }
-  tokio = { workspace = true }
-  tower = { workspace = true }
