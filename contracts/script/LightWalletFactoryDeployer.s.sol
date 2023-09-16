@@ -24,37 +24,18 @@ import {BaseLightDeployer} from "@/script/base/BaseLightDeployer.s.sol";
 import {console} from "forge-std/console.sol";
 import {Script} from "forge-std/Script.sol";
 
-interface ImmutableCreate2Factory {
-    function safeCreate2(bytes32 salt, bytes calldata initializationCode)
-        external
-        payable
-        returns (address deploymentAddress);
-}
-
 // LightWalletFactoryDeployer -- Deploys the LightWalletFactory contract
 contract LightWalletFactoryDeployer is BaseLightDeployer, Script {
     // -------------------------------------------------------------------------
-    // Storages
-    // -------------------------------------------------------------------------
-
-    EntryPoint private entryPoint;
-    LightWalletFactory private factory;
-
-    // -------------------------------------------------------------------------
-    // Immutable Storage
-    // -------------------------------------------------------------------------
-
-    address private constant ENTRY_POINT_ADDRESS = address(0x5FF137D4b0FDCD49DcA30c7CF57E578a026d2789);
-    address private constant IMMUTABLE_CREATE2_FACTORY_ADDRESS = 0x0000000000FFe8B47B3e2130213B802212439497;
-    ImmutableCreate2Factory private constant IMMUTABLE_CREATE2_FACTORY =
-        ImmutableCreate2Factory(IMMUTABLE_CREATE2_FACTORY_ADDRESS);
-
-    // -------------------------------------------------------------------------
-    // LightWalletFactory Utilities
+    // Bytecode
     // -------------------------------------------------------------------------
 
     bytes private byteCode = type(LightWalletFactory).creationCode;
     bytes private initCode = abi.encodePacked(byteCode, abi.encode(address(ENTRY_POINT_ADDRESS)));
+
+    // -------------------------------------------------------------------------
+    // Run
+    // -------------------------------------------------------------------------
 
     function run() public {
         // Log the byte code hash
