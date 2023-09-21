@@ -35,6 +35,7 @@ contract PaymasterAddStakeOpsScript is BaseLightDeployerOps {
         // solhint-disable-next-line no-console
         console.log(paymaster.owner());
 
+        // Add stake
         paymaster.addStake{value: 1 ether}(300);
 
         // Stop the broadcast
