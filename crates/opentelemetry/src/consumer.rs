@@ -15,9 +15,23 @@
 
 use lazy_static::lazy_static;
 use once_cell::sync::Lazy;
-use opentelemetry::{global, metrics::UpDownCounter};
+use opentelemetry::{global, metrics::UpDownCounter, KeyValue};
 
 lazy_static! {
     pub static ref BLOCK_INDEXED_STATUS: Lazy<UpDownCounter<f64>> =
         Lazy::new(|| global::meter("").f64_up_down_counter("block_indexed_status").init());
+}
+
+pub struct ConsumerMetrics {}
+
+impl ConsumerMetrics {
+    pub fn set_index_block(value: f64, chain_id: u64, block_number: u64) {
+        BLOCK_INDEXED_STATUS.add(
+            value,
+            &[
+                KeyValue::new("chain_id", chain_id.to_string()),
+                KeyValue::new("block_number", block_number.to_string()),
+            ],
+        );
+    }
 }
