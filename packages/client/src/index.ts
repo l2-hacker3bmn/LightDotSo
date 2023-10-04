@@ -14,7 +14,8 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import createClient from "openapi-fetch";
-import type { paths } from "./v1";
+// eslint-disable-next-line no-unused-vars, @typescript-eslint/no-unused-vars
+import type { paths, Without, XOR, OneOf } from "./v1";
 import { ResultAsync } from "neverthrow";
 
 const client = createClient<paths>({
