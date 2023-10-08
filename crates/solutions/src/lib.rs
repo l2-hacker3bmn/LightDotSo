@@ -15,6 +15,7 @@
 
 pub mod config;
 pub mod hash;
+pub mod io;
 pub mod module;
 pub mod recover;
 pub mod signature;
