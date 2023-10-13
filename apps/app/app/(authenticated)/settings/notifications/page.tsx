@@ -15,18 +15,16 @@
 
 import { Separator } from "@lightdotso/ui";
 import { NotificationsForm } from "@/app/(authenticated)/settings/notifications/notifications-form";
+import { SettingsSection } from "@/app/(authenticated)/settings/section";
 
-export default function SettingsNotificationsPage() {
+export default function SettingsProfilePage() {
   return (
-    <div className="space-y-6">
-      <div>
-        <h3 className="text-lg font-medium">Notifications</h3>
-        <p className="text-sm text-muted-foreground">
-          Configure how you receive notifications.
-        </p>
-      </div>
+    <SettingsSection
+      title="Notifications"
+      description="Configure how you receive notifications."
+    >
       <Separator />
       <NotificationsForm />
-    </div>
+    </SettingsSection>
   );
 }
