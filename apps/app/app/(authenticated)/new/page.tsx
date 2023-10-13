@@ -13,8 +13,15 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-import { NewWallet } from "@/app/(authenticated)/new/new-wallet";
+import { NewRoot, StepsEnum } from "@/app/(authenticated)/new/root";
+import { NewWallet } from "./new-wallet";
 
 export default async function Page() {
-  return <NewWallet />;
+  return (
+    <>
+      <NewRoot currentStepType={StepsEnum.New}>
+        <NewWallet />
+      </NewRoot>
+    </>
+  );
 }
