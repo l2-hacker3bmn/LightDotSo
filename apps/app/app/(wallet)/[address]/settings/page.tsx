@@ -13,4 +13,17 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-export default async function Page() {}
+import { TransactionDialog } from "@/components/transaction-dialog";
+import { DeployButton } from "./deploy-button";
+
+export default async function Page() {
+  return (
+    <TransactionDialog>
+      <div className="space-x-4">
+        <DeployButton>Deploy to Sepolia</DeployButton>
+        <DeployButton chainId={1}>Deploy to Mainnet</DeployButton>
+        <DeployButton chainId={137}>Deploy to Polygon</DeployButton>
+      </div>
+    </TransactionDialog>
+  );
+}
