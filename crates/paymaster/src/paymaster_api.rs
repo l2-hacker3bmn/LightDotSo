@@ -13,13 +13,13 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-pub use crate::paymaster::PaymasterServerImpl;
 use crate::types::{GasAndPaymasterAndData, PaymasterAndData, UserOperationRequest};
 use ethers::types::Address;
 use jsonrpsee::{core::RpcResult, proc_macros::rpc};
 
-#[rpc(server, namespace = "paymaster")]
-pub trait Paymaster {
+#[rpc(client, server, namespace = "paymaster")]
+#[cfg_attr(test, automock)]
+pub trait PaymasterApi {
     #[method(name = "requestPaymasterAndData")]
     async fn request_paymaster_and_data(
         &self,
