@@ -15,8 +15,7 @@
 
 import { handler } from "@/handles/[address]";
 import { getUserOperations } from "@lightdotso/client";
-import { Avatar, AvatarFallback, Button } from "@lightdotso/ui";
-import Link from "next/link";
+import { OpCard } from "@/app/(wallet)/[address]/transactions/op-card";
 
 export const revalidate = 0;
 
@@ -29,7 +28,7 @@ export default async function Page({
 
   const res = await getUserOperations(
     {
-      params: { query: { address: params.address } },
+      params: { query: { address: params.address, status: "proposed" } },
     },
     false,
   );
@@ -37,30 +36,13 @@ export default async function Page({
   return res.match(
     res => {
       return (
-        <div className="max-w-2xl space-y-8">
+        <div className="flex w-full space-y-8">
           {res.map(userOperation => (
-            <div key={userOperation.hash} className="flex items-center">
-              <Avatar className="h-9 w-9">
-                <AvatarFallback>{userOperation.chain_id}</AvatarFallback>
-              </Avatar>
-              <div className="ml-4 space-y-1">
-                <p className="text-sm font-medium leading-none">
-                  {userOperation.sender}
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  {userOperation.hash}
-                </p>
-              </div>
-              <div className="ml-auto font-medium">
-                <Button asChild>
-                  <Link
-                    href={`/${params.address}/transactions/op/${userOperation.chain_id}/${userOperation.hash}`}
-                  >
-                    Confirm
-                  </Link>
-                </Button>
-              </div>
-            </div>
+            <OpCard
+              key={userOperation.hash}
+              address={params.address}
+              userOperation={userOperation}
+            />
           ))}
         </div>
       );
