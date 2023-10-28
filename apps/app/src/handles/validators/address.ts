@@ -18,6 +18,6 @@ import { isAddress } from "viem";
 
 export const validateAddress = (address: string) => {
   if (!isAddress(address)) {
-    return notFound();
+    notFound();
   }
 };
