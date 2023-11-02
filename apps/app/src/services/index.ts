@@ -13,9 +13,9 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-export { getCachedConfiguration } from "@/services/getCachedConfiguration";
-export { getCachedLlama } from "@/services/getCachedLlama";
-export { getCachedWallet } from "@/services/getCachedWallet";
-export { getCachedUserOperation } from "@/services/getCachedUserOperation";
-export { getCachedUserOperations } from "@/services/getCachedUserOperations";
+export { getConfiguration } from "@/services/getConfiguration";
+export { getLlama } from "@/services/getLlama";
+export { getWallet } from "@/services/getWallet";
+export { getUserOperation } from "@/services/getUserOperation";
+export { getUserOperations } from "@/services/getUserOperations";
 export { getQueryClient } from "@/services/getQueryClient";
