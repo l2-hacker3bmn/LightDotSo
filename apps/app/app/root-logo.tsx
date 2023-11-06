@@ -18,12 +18,10 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Logo } from "@/components/light-logo";
+import { usePathType } from "@/hooks/usePathType";
 
-type RootLogoProps = {
-  type: "authenticated" | "unauthenticated" | "wallet";
-};
-
-export const RootLogo = ({ type }: RootLogoProps) => {
+export const RootLogo = () => {
+  const type = usePathType();
   const pathname = usePathname();
 
   return (
