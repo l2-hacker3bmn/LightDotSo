@@ -16,14 +16,9 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import { handler } from "@/handlers/paths/[address]";
-import { handler as pageHandler } from "@/handlers/paths/[address]/page";
-import { getQueryClient } from "@/services";
-import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { inngest } from "@/inngest/client";
-import { InvokePortfolioButton } from "@/app/(wallet)/[address]/(components)/InvokePortfolioButton";
-import { type Address } from "viem";
-import { PortfolioChart } from "@/app/(wallet)/[address]/(components)/PortfolioChart";
-import { Suspense } from "react";
+
+import { redirect } from "next/navigation";
 
 export default async function Page({
   params,
@@ -36,13 +31,9 @@ export default async function Page({
 
   await handler(params);
 
-  const { tokens, portfolio } = await pageHandler(params);
-
   // ---------------------------------------------------------------------------
   // Query
   // ---------------------------------------------------------------------------
-
-  const queryClient = getQueryClient();
 
   await inngest.send({
     name: "wallet/portfolio.set",
@@ -52,27 +43,8 @@ export default async function Page({
   });
 
   // ---------------------------------------------------------------------------
-  // Render
+  // Redirect
   // ---------------------------------------------------------------------------
 
-  queryClient.setQueryData(["portfolio", params.address], portfolio);
-  queryClient.setQueryData(["tokens", params.address], tokens);
-
-  return (
-    <HydrationBoundary state={dehydrate(queryClient)}>
-      <div className="flex flex-col space-y-8 lg:flex-row lg:space-x-12 lg:space-y-0">
-        <div className="mx-auto max-w-5xl flex-1 space-y-8">
-          <Suspense>
-            <PortfolioChart address={params.address as Address} />
-          </Suspense>
-          <div>
-            <pre>
-              <code>{JSON.stringify(tokens, null, 2)}</code>
-            </pre>
-            <InvokePortfolioButton address={params.address as Address} />
-          </div>
-        </div>
-      </div>
-    </HydrationBoundary>
-  );
+  redirect(`/${params.address}/overview`);
 }
