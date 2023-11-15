@@ -20,7 +20,7 @@ export type RootType = "authenticated" | "unauthenticated" | "wallet";
 export const usePathType = (): RootType => {
   const pathname = usePathname();
 
-  const unauthenticatedPaths = ["/", "/members", "/transactions"];
+  const unauthenticatedPaths = ["/", "/activity", "/owners", "/transactions"];
   const authenticatedPaths = [
     "/new",
     "/wallet",
