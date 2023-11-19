@@ -41,7 +41,7 @@ export const TransactionsList: FC<TransactionsListProps> = ({
   status,
 }) => {
   const { data } = useSuspenseQuery({
-    queryKey: ["transactions", status, address],
+    queryKey: ["user_operations", status, address],
     queryFn: async () => {
       const res = await getUserOperations({
         params: {

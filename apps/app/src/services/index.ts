@@ -16,8 +16,9 @@
 export { getConfiguration } from "@/services/getConfiguration";
 export { getLlama } from "@/services/getLlama";
 export { getPortfolio } from "@/services/getPortfolio";
+export { getQueryClient } from "@/services/getQueryClient";
 export { getTokens } from "@/services/getTokens";
-export { getWallet } from "@/services/getWallet";
+export { getTransactions } from "@/services/getTransactions";
 export { getUserOperation } from "@/services/getUserOperation";
 export { getUserOperations } from "@/services/getUserOperations";
-export { getQueryClient } from "@/services/getQueryClient";
+export { getWallet } from "@/services/getWallet";
