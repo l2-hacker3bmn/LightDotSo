@@ -30,3 +30,9 @@ declare module "next-auth" {
     };
   }
 }
+
+// declare module "next-auth" {
+//   interface Session extends SIWESession {
+//     user?: DefaultSession["user"];
+//   }
+// }
