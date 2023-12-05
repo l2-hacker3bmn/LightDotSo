@@ -14,14 +14,24 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import { create } from "zustand";
+import { devtools } from "zustand/middleware";
 
 // -----------------------------------------------------------------------------
 // Hook
 // -----------------------------------------------------------------------------
 
-export const useSettings = create(set => ({
-  bears: 0,
-  increasePopulation: () =>
-    set((state: { bears: number }) => ({ bears: state.bears + 1 })),
-  removeAllBears: () => set({ bears: 0 }),
-}));
+export const useSettings = create(
+  devtools(
+    set => ({
+      bears: 0,
+      increasePopulation: () =>
+        set((state: { bears: number }) => ({ bears: state.bears + 1 })),
+      removeAllBears: () => set({ bears: 0 }),
+    }),
+    {
+      anonymousActionType: "useSettings",
+      name: "SettingsStore",
+      serialize: { options: true },
+    },
+  ),
+);
