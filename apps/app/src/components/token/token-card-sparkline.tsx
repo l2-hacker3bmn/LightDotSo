@@ -94,7 +94,7 @@ export const TokenCardSparkline: FC<TokenCardSparklineProps> = ({
           ? "emerald"
           : "red",
       ]}
-      className="h-12 w-48"
+      className="h-12 w-24"
     />
   );
 };
