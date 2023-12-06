@@ -40,9 +40,9 @@ export const TokensWrapper: FC<TokensWrapperProps> = ({ children }) => {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="w-[35%]">Token</TableHead>
+            <TableHead className="w-[35%]">Name</TableHead>
             <TableHead className="w-[30%]">Balance</TableHead>
-            <TableHead>Last 7D</TableHead>
+            <TableHead>Last 7 Days</TableHead>
             <TableHead>Price</TableHead>
             <TableHead>Actions</TableHead>
           </TableRow>
