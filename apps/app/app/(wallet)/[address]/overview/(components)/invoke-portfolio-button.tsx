@@ -49,7 +49,9 @@ export const InvokePortfolioButton: FC<InvokePortfolioButtonProps> = ({
         <TooltipTrigger asChild>
           <span>
             <Button
+              size="unsized"
               variant="strong"
+              className="h-8 px-3 py-1"
               onClick={() => {
                 invokePortfolioAction(address as Address);
                 infoToast("Refreshing...");

@@ -91,7 +91,7 @@ export const NftsList: FC<NftsListProps> = ({ address, limit }) => {
                 nft.collection?.spam_score === undefined ||
                 nft.collection?.spam_score < 30),
           )
-          .map(nft => <NftCard key={nft.nft_id} address={address} nft={nft} />)}
+          .map(nft => <NftCard key={nft.nft_id} nft={nft} />)}
     </NftsWrapper>
   );
 };
