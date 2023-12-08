@@ -13,8 +13,22 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+import { NavLayoutBar } from "@/app/(authenticated)/wallets/(components)/nav-layout-bar";
+import { WalletsDataTable } from "@/app/(authenticated)/wallets/(components)/wallets-data-table";
+
 // -----------------------------------------------------------------------------
 // Page
 // -----------------------------------------------------------------------------
 
-export default async function Page() {}
+export default async function Page() {
+  // ---------------------------------------------------------------------------
+  // Render
+  // ---------------------------------------------------------------------------
+
+  return (
+    <>
+      <NavLayoutBar />
+      <WalletsDataTable />
+    </>
+  );
+}

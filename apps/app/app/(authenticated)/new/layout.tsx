@@ -18,21 +18,22 @@ import { BannerSection } from "@/components/section/banner-section";
 import { HStackFull } from "@/components/stack/h-stack-full";
 import { BaseLayerWrapper } from "@/components/wrapper/layer/base-layer-wrapper";
 import { MinimalPageWrapper } from "@/components/wrapper/page/minimal-page-wrapper";
+import { TITLES } from "@/const/titles";
 
 // -----------------------------------------------------------------------------
 // Metadata
 // -----------------------------------------------------------------------------
 
 export const metadata: Metadata = {
-  title: "New Wallet",
-  description: "Create a new wallet.",
+  title: TITLES.New.title,
+  description: TITLES.New.description,
 };
 
 // -----------------------------------------------------------------------------
 // Props
 // -----------------------------------------------------------------------------
 
-interface NewWalletLayoutProps {
+interface NewLayoutProps {
   children: React.ReactNode;
 }
 
@@ -40,12 +41,12 @@ interface NewWalletLayoutProps {
 // Layout
 // -----------------------------------------------------------------------------
 
-export default function NewWalletLayout({ children }: NewWalletLayoutProps) {
+export default function NewLayout({ children }: NewLayoutProps) {
   return (
     <>
       <BannerSection
-        title="New Wallet"
-        description="Create your own new Light Wallet."
+        title={TITLES.New.title}
+        description={TITLES.New.description}
       >
         <HStackFull>
           <BaseLayerWrapper>
