@@ -16,14 +16,27 @@
 "use client";
 
 import { getTokens } from "@lightdotso/client";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@lightdotso/ui";
 import { useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  flexRender,
+  getCoreRowModel,
+  useReactTable,
+} from "@tanstack/react-table";
 import type { FC } from "react";
 import type { Address } from "viem";
-import { TokenCard } from "@/components/token/token-card";
+import { columns } from "@/app/(wallet)/[address]/overview/tokens/(components)/data-table/columns";
 import { TokensEmpty } from "@/components/token/tokens-empty";
-import { TokensWrapper } from "@/components/token/tokens-wrapper";
 import type { TokenData, WalletSettingsData } from "@/data";
 import { queries } from "@/queries";
+import { useTables } from "@/stores/useTables";
 
 // -----------------------------------------------------------------------------
 // Props
@@ -39,6 +52,17 @@ export type TokensListProps = {
 // -----------------------------------------------------------------------------
 
 export const TokensList: FC<TokensListProps> = ({ address, limit }) => {
+  // ---------------------------------------------------------------------------
+  // Store
+  // ---------------------------------------------------------------------------
+
+  const {
+    tokenColumnFilters,
+    tokenColumnVisibility,
+    tokenRowSelection,
+    tokenSorting,
+  } = useTables();
+
   // ---------------------------------------------------------------------------
   // Query
   // ---------------------------------------------------------------------------
@@ -82,19 +106,73 @@ export const TokensList: FC<TokensListProps> = ({ address, limit }) => {
     },
   });
 
+  // ---------------------------------------------------------------------------
+  // Table
+  // ---------------------------------------------------------------------------
+
+  const table = useReactTable({
+    data: data ?? ([] as TokenData[]),
+    columns: columns,
+    state: {
+      sorting: tokenSorting,
+      columnVisibility: tokenColumnVisibility,
+      rowSelection: tokenRowSelection,
+      columnFilters: tokenColumnFilters,
+      pagination: {
+        pageIndex: 0,
+        pageSize: -1,
+      },
+    },
+    paginateExpandedRows: false,
+    enableRowSelection: false,
+    getCoreRowModel: getCoreRowModel(),
+  });
+
+  // ---------------------------------------------------------------------------
+  // Render
+  // ---------------------------------------------------------------------------
+
   return (
-    <TokensWrapper>
-      {data && data.length === 0 && <TokensEmpty />}
-      {data &&
-        data
-          .slice(0, limit || data.length)
-          .map(token => (
-            <TokenCard
-              key={`${token.address}-${token.chain_id}`}
-              address={address}
-              token={token}
-            />
-          ))}
-    </TokensWrapper>
+    <Table>
+      <TableHeader>
+        {table.getHeaderGroups().map(headerGroup => (
+          <TableRow key={headerGroup.id}>
+            {headerGroup.headers.map(header => {
+              return (
+                <TableHead key={header.id}>
+                  {header.isPlaceholder
+                    ? null
+                    : flexRender(
+                        header.column.columnDef.header,
+                        header.getContext(),
+                      )}
+                </TableHead>
+              );
+            })}
+          </TableRow>
+        ))}
+      </TableHeader>
+      <TableBody>
+        {table.getRowModel().rows?.length ? (
+          table
+            .getRowModel()
+            .rows.slice(0, limit || table.getRowModel().rows?.length)
+            .map(row => (
+              <TableRow
+                key={row.id}
+                data-state={row.getIsSelected() && "selected"}
+              >
+                {row.getVisibleCells().map(cell => (
+                  <TableCell key={cell.id}>
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))
+        ) : (
+          <TokensEmpty />
+        )}
+      </TableBody>
+    </Table>
   );
 };
