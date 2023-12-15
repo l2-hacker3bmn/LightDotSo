@@ -14,8 +14,9 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import { handler as addressHandler } from "@/handlers/paths/[address]/handler";
-import { handler as nftHandler } from "@/handlers/paths/[address]/overview/nfts/handler";
-import { handler as tokenHandler } from "@/handlers/paths/[address]/overview/tokens/handler";
+import { handler as historyHandler } from "@/handlers/paths/[address]/overview/history/handler";
+import { handler as nftsHandler } from "@/handlers/paths/[address]/overview/nfts/handler";
+import { handler as tokensHandler } from "@/handlers/paths/[address]/overview/tokens/handler";
 import { validateAddress } from "@/handlers/validators/address";
 
 // -----------------------------------------------------------------------------
@@ -34,15 +35,21 @@ export const handler = async (params: { address: string }) => {
   // ---------------------------------------------------------------------------
 
   const addressHandlerPromise = addressHandler(params);
-  const tokenHandlerPromise = tokenHandler(params);
-  const nftHandlerPromise = nftHandler(params);
+  const tokensHandlerPromise = tokensHandler(params);
+  const nftsHandlerPromise = nftsHandler(params);
+  const historyHandlerPromise = historyHandler(params);
 
-  const [{ walletSettings }, { tokens, portfolio }, { nfts, nftValuation }] =
-    await Promise.all([
-      addressHandlerPromise,
-      tokenHandlerPromise,
-      nftHandlerPromise,
-    ]);
+  const [
+    { walletSettings },
+    { tokens, tokensCount, portfolio },
+    { nfts, nftValuation },
+    { transactions, transactionsCount },
+  ] = await Promise.all([
+    addressHandlerPromise,
+    tokensHandlerPromise,
+    nftsHandlerPromise,
+    historyHandlerPromise,
+  ]);
 
   // ---------------------------------------------------------------------------
   // Parse
@@ -51,8 +58,11 @@ export const handler = async (params: { address: string }) => {
   return {
     walletSettings: walletSettings,
     tokens: tokens,
+    tokensCount: tokensCount,
     portfolio: portfolio,
     nfts: nfts,
     nftValuation: nftValuation,
+    transactions: transactions,
+    transactionsCount: transactionsCount,
   };
 };
