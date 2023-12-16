@@ -15,15 +15,15 @@
 
 import { createQueryKeys } from "@lukemorales/query-key-factory";
 import type { inferQueryKeys } from "@lukemorales/query-key-factory";
-import type { Address } from "viem";
+import type { TokenPriceParams } from "@/params";
 
 // -----------------------------------------------------------------------------
 // Keys
 // -----------------------------------------------------------------------------
 
 export const token_price = createQueryKeys("token_price", {
-  get: (address: Address, chain_id: number) => ({
-    queryKey: [address, chain_id],
+  get: (params: TokenPriceParams) => ({
+    queryKey: [{ params }],
   }),
 });
 
