@@ -25,7 +25,7 @@ import { preload as preloadGetTokensCount } from "@/services/getTokensCount";
 
 export const preloader = async (params: { address: string }) => {
   addressPreloader(params);
-  preloadGetPortfolio(params.address as Address);
-  preloadGetTokens(params.address as Address);
-  preloadGetTokensCount(params.address as Address);
+  preloadGetPortfolio({ address: params.address as Address });
+  preloadGetTokens({ address: params.address as Address });
+  preloadGetTokensCount({ address: params.address as Address });
 };

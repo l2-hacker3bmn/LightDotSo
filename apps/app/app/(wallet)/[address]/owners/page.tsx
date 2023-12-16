@@ -17,10 +17,10 @@ import { HydrationBoundary, dehydrate } from "@tanstack/react-query";
 import type { Address } from "viem";
 import { OwnersDataTable } from "@/app/(wallet)/[address]/owners/(components)/owners-data-table";
 import { OwnersDataTablePagination } from "@/app/(wallet)/[address]/owners/(components)/owners-data-table-pagination";
-import { handler } from "@/handlers/paths/[address]/handler";
-import { preloader } from "@/preloaders/paths/[address]/preloader";
+import { handler } from "@/handlers/paths/[address]/owners/handler";
+import { preloader } from "@/preloaders/paths/[address]/owners/preloader";
 import { queries } from "@/queries";
-import { getConfiguration, getQueryClient } from "@/services";
+import { getQueryClient } from "@/services";
 
 // -----------------------------------------------------------------------------
 // Props
@@ -28,24 +28,27 @@ import { getConfiguration, getQueryClient } from "@/services";
 
 type PageProps = {
   params: { address: string };
+  searchParams: {
+    pagination?: string;
+  };
 };
 
 // -----------------------------------------------------------------------------
 // Page
 // -----------------------------------------------------------------------------
 
-export default async function Page({ params }: PageProps) {
+export default async function Page({ params, searchParams }: PageProps) {
   // ---------------------------------------------------------------------------
   // Preloaders
   // ---------------------------------------------------------------------------
 
-  preloader(params);
+  preloader(params, searchParams);
 
   // ---------------------------------------------------------------------------
   // Handlers
   // ---------------------------------------------------------------------------
 
-  await handler(params);
+  const { configuration, walletSettings } = await handler(params, searchParams);
 
   // ---------------------------------------------------------------------------
   // Query
@@ -53,29 +56,25 @@ export default async function Page({ params }: PageProps) {
 
   const queryClient = getQueryClient();
 
-  const res = await getConfiguration(params.address as Address);
+  queryClient.setQueryData(
+    queries.wallet.settings({ address: params.address as Address }).queryKey,
+    walletSettings,
+  );
+  queryClient.setQueryData(
+    queries.configuration.get({
+      address: params.address as Address,
+    }).queryKey,
+    configuration,
+  );
 
   // ---------------------------------------------------------------------------
   // Render
   // ---------------------------------------------------------------------------
 
-  return res.match(
-    res => {
-      queryClient.setQueryData(
-        queries.configuration.get({ address: params.address as Address })
-          .queryKey,
-        res,
-      );
-
-      return (
-        <HydrationBoundary state={dehydrate(queryClient)}>
-          <OwnersDataTable address={params.address as Address} />
-          <OwnersDataTablePagination />
-        </HydrationBoundary>
-      );
-    },
-    _ => {
-      return null;
-    },
+  return (
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <OwnersDataTable address={params.address as Address} />
+      <OwnersDataTablePagination />
+    </HydrationBoundary>
   );
 }
