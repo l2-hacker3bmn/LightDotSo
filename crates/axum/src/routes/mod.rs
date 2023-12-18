@@ -18,6 +18,7 @@ pub(crate) mod check;
 pub(crate) mod configuration;
 pub(crate) mod feedback;
 pub(crate) mod health;
+pub(crate) mod invite_code;
 pub(crate) mod metrics;
 pub(crate) mod notification;
 pub(crate) mod paymaster;
