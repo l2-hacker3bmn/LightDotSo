@@ -14,7 +14,7 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import type { Address } from "viem";
-import { OpConfirmDialog } from "@/app/(wallet)/[address]/op/(components)/op-confirm-dialog";
+import { OpDetails } from "@/app/(wallet)/[address]/op/(components)/op-details";
 import { handler } from "@/handlers/paths/[address]/op/[userOperationHash]/handler";
 import { preloader } from "@/preloaders/paths/[address]/op/[userOperationHash]/preloader";
 
@@ -48,7 +48,7 @@ export default async function Page({ params }: PageProps) {
   // ---------------------------------------------------------------------------
 
   return (
-    <OpConfirmDialog
+    <OpDetails
       config={config}
       address={params.address as Address}
       userOperation={userOperation}
