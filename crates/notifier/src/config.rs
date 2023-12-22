@@ -26,7 +26,7 @@ pub struct NotifierArgs {
 }
 
 impl NotifierArgs {
-    pub async fn run(&self) -> Result<()> {
+    pub async fn create(&self) -> Result<Notifier> {
         // Add info
         info!("NotifierArgs run, starting...");
 
@@ -35,8 +35,6 @@ impl NotifierArgs {
 
         let notifier = Notifier::new(self).await;
 
-        notifier.run().await;
-
-        Ok(())
+        Ok(notifier)
     }
 }
