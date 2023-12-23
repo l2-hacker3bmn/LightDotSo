@@ -14,6 +14,10 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 export { nameParser, useNameQueryState } from "./useNameQueryState";
+export {
+  inviteCodeParser,
+  useInviteCodeQueryState,
+} from "./useInviteCodeQueryState";
 export { ownerParser, useOwnersQueryState } from "./useOwnersQueryState";
 export type { Owner, Owners } from "./useOwnersQueryState";
 export { saltParser, useSaltQueryState } from "./useSaltQueryState";
