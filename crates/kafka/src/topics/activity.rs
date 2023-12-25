@@ -13,30 +13,23 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-use crate::{namespace::ACTIVITY, produce_message};
+use crate::{
+    namespace::ACTIVITY, produce_message, traits::ToJson, types::activity::ActivityMessage,
+};
 use eyre::Result;
-use lightdotso_db::models::activity::CustomParams;
-use lightdotso_prisma::{ActivityEntity, ActivityOperation};
+use lightdotso_prisma::ActivityEntity;
 pub use rdkafka;
 use rdkafka::producer::FutureProducer;
-use serde_json::{json, Value};
 use std::sync::Arc;
 
 // Produce a message with Activity topic.
 pub async fn produce_activity_message(
     producer: Arc<FutureProducer>,
-    entity: ActivityEntity,
-    operation: ActivityOperation,
-    log: Value,
-    params: CustomParams,
+    key: ActivityEntity,
+    msg: &ActivityMessage,
 ) -> Result<()> {
-    let message = json!({
-        "operation": operation,
-        "log": log,
-        "params": params,
-    })
-    .to_string();
+    let message = msg.to_json();
 
-    produce_message(producer, ACTIVITY.as_str(), &message, Some(&entity.to_string())).await?;
+    produce_message(producer, ACTIVITY.as_str(), &message, Some(&key.to_string())).await?;
     Ok(())
 }
