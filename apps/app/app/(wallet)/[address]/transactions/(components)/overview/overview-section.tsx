@@ -14,15 +14,21 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import { Button } from "@lightdotso/ui";
+import { useQueryClient } from "@tanstack/react-query";
 import { ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import type { Address } from "viem";
+import type { UserOperationData, WalletSettingsData } from "@/data";
+import { queries } from "@/queries";
 
 // -----------------------------------------------------------------------------
 // Props
 // -----------------------------------------------------------------------------
 
 interface OverviewSectionProps {
+  address: Address;
+  status: "proposed" | "history";
   href: string;
   title: string;
   children: ReactNode;
@@ -33,13 +39,39 @@ interface OverviewSectionProps {
 // -----------------------------------------------------------------------------
 
 export const OverviewSection = ({
+  address,
+  status,
   href,
   children,
   title,
 }: OverviewSectionProps) => {
   // ---------------------------------------------------------------------------
+  // Query
+  // ---------------------------------------------------------------------------
+
+  const queryClient = useQueryClient();
+
+  const walletSettings: WalletSettingsData | undefined =
+    queryClient.getQueryData(queries.wallet.settings({ address }).queryKey);
+
+  const currentData: UserOperationData[] | undefined = queryClient.getQueryData(
+    queries.user_operation.list({
+      address,
+      status,
+      order: status === "proposed" ? "asc" : "desc",
+      limit: 10,
+      offset: 0,
+      is_testnet: walletSettings?.is_enabled_testnet ?? false,
+    }).queryKey,
+  );
+
+  // ---------------------------------------------------------------------------
   // Render
   // ---------------------------------------------------------------------------
+
+  if (!currentData) {
+    return null;
+  }
 
   return (
     <div className="space-y-4">
