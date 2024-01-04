@@ -45,7 +45,7 @@ export const RootLogo: FC = () => {
   return (
     <Link
       href={
-        type === "unauthenticated"
+        type === "unauthenticated" || type === "demo"
           ? "/"
           : type === "authenticated"
             ? "/wallets"
@@ -56,7 +56,7 @@ export const RootLogo: FC = () => {
       }
       className="hover:rounded-md hover:bg-background-stronger"
     >
-      <Logo className="m-2.5 h-8 w-8 fill-slate-600 dark:fill-slate-300" />
+      <Logo className="m-2.5 h-8 w-8 fill-text" />
     </Link>
   );
 };
