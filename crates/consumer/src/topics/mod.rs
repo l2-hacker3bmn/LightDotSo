@@ -16,6 +16,7 @@
 pub mod activity;
 pub mod covalent;
 pub mod error_transaction;
+pub mod interpretation;
 pub mod notification;
 pub mod portfolio;
 pub mod transaction;
