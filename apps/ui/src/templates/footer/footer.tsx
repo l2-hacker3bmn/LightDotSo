@@ -15,8 +15,9 @@
 
 import type { FC } from "react";
 import { FooterList } from "./footer-list";
-import { FooterModeSelect } from "./footer-mode-select";
+import { FooterLogo } from "./footer-logo";
 import { FooterSocial } from "./footer-social";
+import { FooterVersion } from "./footer-version";
 
 // -----------------------------------------------------------------------------
 // Component
@@ -24,20 +25,23 @@ import { FooterSocial } from "./footer-social";
 
 export const Footer: FC = () => {
   return (
-    <footer className="border-t border-border" aria-labelledby="footer-heading">
+    <footer
+      className="border-t border-border px-2 md:px-4 lg:px-8"
+      aria-labelledby="footer-heading"
+    >
       <h2 id="footer-heading" className="sr-only">
         Footer
       </h2>
-      <div className="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 md:pb-20 md:pt-12 lg:px-8 lg:py-16">
-        <div className="xl:grid xl:grid-cols-2 xl:gap-8">
+      <div className="mx-auto max-w-7xl py-8 space-y-4 md:space-y-8">
+        <div className="flex flex-col space-y-6 md:space-y-0 md:flex-row justify-between md:items-center">
+          <FooterLogo />
           <FooterSocial />
+        </div>
+        <div>
           <FooterList />
         </div>
-        <div className="mt-8 space-y-6 border-t border-border pt-8 md:mt-12 md:flex md:items-center md:justify-between">
-          <p className="text-base text-text-weak xl:text-center">
-            &copy; {new Date().getFullYear()} Light, Inc. All rights reserved.
-          </p>
-          <FooterModeSelect />
+        <div className="hidden md:flex justify-end">
+          <FooterVersion />
         </div>
       </div>
     </footer>
