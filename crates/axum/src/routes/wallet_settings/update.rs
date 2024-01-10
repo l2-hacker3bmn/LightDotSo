@@ -64,10 +64,10 @@ pub struct WalletSettingsPostRequestParams {
         ),
         request_body = WalletSettingsPostRequestParams,
         responses(
-            (status = 200, description = "WalletSettings updated successfully", body = WalletSettings),
+            (status = 200, description = "Wallet Settings updated successfully", body = WalletSettings),
             (status = 400, description = "Invalid Configuration", body = WalletSettingsError),
-            (status = 409, description = "WalletSettings already exists", body = WalletSettingsError),
-            (status = 500, description = "WalletSettings internal error", body = WalletSettingsError),
+            (status = 409, description = "Wallet Settings already exists", body = WalletSettingsError),
+            (status = 500, description = "Wallet Settings internal error", body = WalletSettingsError),
         )
     )]
 #[autometrics]

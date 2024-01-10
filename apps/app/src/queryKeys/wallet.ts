@@ -31,6 +31,9 @@ export const wallet = createQueryKeys("wallet", {
   listCount: (params: WalletListParams) => ({
     queryKey: [{ params }],
   }),
+  features: (params: WalletParams) => ({
+    queryKey: [{ params }],
+  }),
   settings: (params: WalletParams) => ({
     queryKey: [{ params }],
   }),

@@ -53,8 +53,8 @@ pub struct GetQuery {
             GetQuery
         ),
         responses(
-            (status = 200, description = "WalletSettings returned successfully", body = WalletSettings),
-            (status = 404, description = "WalletSettings not found", body = WalletSettingsError),
+            (status = 200, description = "Wallet Settings returned successfully", body = WalletSettings),
+            (status = 404, description = "Wallet Settings not found", body = WalletSettingsError),
         )
     )]
 #[autometrics]
