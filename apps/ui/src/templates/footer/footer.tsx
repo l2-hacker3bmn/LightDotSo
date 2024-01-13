@@ -14,6 +14,7 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import type { FC } from "react";
+import { FooterCopy } from "./footer-copy";
 import { FooterList } from "./footer-list";
 import { FooterLogo } from "./footer-logo";
 import { FooterSocial } from "./footer-social";
@@ -40,7 +41,8 @@ export const Footer: FC = () => {
         <div>
           <FooterList />
         </div>
-        <div className="hidden justify-end md:flex">
+        <div className="hidden justify-between md:flex">
+          <FooterCopy />
           <FooterVersion />
         </div>
       </div>
