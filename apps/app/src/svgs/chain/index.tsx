@@ -13,7 +13,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-import { cn } from "@lightdotso/utils";
+import { cn, getChainById, shortenName } from "@lightdotso/utils";
 import type {
   FC,
   ForwardRefExoticComponent,
@@ -29,7 +29,6 @@ import { EthereumLogo } from "./ethereum";
 import { GnosisLogo } from "./gnosis";
 import { OptimismLogo } from "./optimism";
 import { PolygonLogo } from "./polygon";
-import { getChainById, shortenName } from "@/utils";
 
 // -----------------------------------------------------------------------------
 // Wrapper
