@@ -15,7 +15,7 @@
 
 "use client";
 
-import type { ConfigurationOwnerData } from "@lightdotso/data";
+import type { OwnerData } from "@lightdotso/data";
 import {
   Button,
   DropdownMenu,
@@ -32,7 +32,7 @@ import type { Row } from "@tanstack/react-table";
 // -----------------------------------------------------------------------------
 
 interface OwnerTableRowActionsProps {
-  row: Row<ConfigurationOwnerData>;
+  row: Row<OwnerData>;
 }
 
 // -----------------------------------------------------------------------------
