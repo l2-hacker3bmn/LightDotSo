@@ -41,13 +41,18 @@ interface SendLayoutProps {
 // -----------------------------------------------------------------------------
 
 export default function SendLayout({ children }: SendLayoutProps) {
+  // ---------------------------------------------------------------------------
+  // Render
+  // ---------------------------------------------------------------------------
+
   return (
     <BannerSection
       title={TITLES.Send.title}
       description={TITLES.Send.description}
+      size="sm"
     >
       <HStackFull>
-        <BaseLayerWrapper>
+        <BaseLayerWrapper size="sm">
           <BasicPageWrapper>{children}</BasicPageWrapper>
         </BaseLayerWrapper>
       </HStackFull>
