@@ -13,19 +13,11 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-import type { TokenData } from "./token";
+import type { AssetChangeData } from "./assetChange";
+import type { InterpretationActionData } from "./interpretationAction";
 
 export type InterpretationData = {
   id: string;
-  actions: string[];
-  asset_changes: InterpretationAssetChangeData[];
-};
-
-export type InterpretationAssetChangeData = {
-  address: string;
-  after_amount?: number | null;
-  amount: number;
-  before_amount?: number | null;
-  id: string;
-  token?: TokenData;
+  actions: InterpretationActionData[];
+  asset_changes: AssetChangeData[];
 };
