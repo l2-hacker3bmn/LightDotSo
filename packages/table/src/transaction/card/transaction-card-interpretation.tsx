@@ -37,11 +37,11 @@ export const TransactionCardInterpretation: FC<
 
   return (
     <div className="flex items-center space-x-1.5">
-      {interpretation?.asset_changes &&
-        interpretation.asset_changes.map((asset_change, index) => (
+      {interpretation?.actions &&
+        interpretation.actions.map((action, index) => (
           <div key={index} className="flex items-center space-x-1.5">
             <span className="text-xs font-medium text-gray-400">
-              {asset_change.id}
+              {action.id}
             </span>
           </div>
         ))}
