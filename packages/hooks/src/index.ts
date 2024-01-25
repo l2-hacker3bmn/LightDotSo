@@ -18,6 +18,7 @@ export { useDebounced } from "./useDebounced";
 export { useDebouncedValue } from "./useDebouncedValue";
 export { useIsMounted } from "./useIsMounted";
 export { useMediaQuery } from "./useMediaQuery";
+export { useSignInWithSiwe } from "./useSignInWithSiwe";
 export { useUserOperationCreate } from "./useUserOperationCreate";
 export { useUserOperationSign } from "./useUserOperationSign";
 export { useUserOperationSubmit } from "./useUserOperationSubmit";
