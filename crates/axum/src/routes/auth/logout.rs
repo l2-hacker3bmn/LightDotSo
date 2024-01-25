@@ -13,6 +13,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+use super::types::AuthSuccess;
 use crate::{cookies::CookieUtility, result::AppJsonResult};
 use axum::Json;
 use lightdotso_tracing::tracing::info;
@@ -28,19 +29,20 @@ use tower_sessions::Session;
         post,
         path = "/auth/logout",
         responses(
-            (status = 200, description = "Auth logout returned successfully", body = ()),
+            (status = 200, description = "Auth logout returned successfully", body = AuthSuccess),
             (status = 404, description = "Auth logout not succeeded", body = AuthError),
         )
     )]
 pub(crate) async fn v1_auth_logout_handler(
     cookies: Cookies,
     session: Session,
-) -> AppJsonResult<()> {
+) -> AppJsonResult<AuthSuccess> {
     info!(?session);
 
     cookies.remove_wallet_cookie().await;
 
     session.clear();
+    session.delete();
 
-    Ok(Json::from(()))
+    Ok(Json::from(AuthSuccess::Logout("Logout Success".to_string())))
 }
