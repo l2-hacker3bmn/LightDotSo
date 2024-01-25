@@ -24,9 +24,10 @@ export type WalletParams = {
 };
 
 export type WalletListParams = {
-  address: Address;
+  address: Address | null;
   limit: number;
   offset: number;
+  user_id?: string;
 };
 
 export type WalletListCountParams = Omit<WalletListParams, "limit" | "offset">;
