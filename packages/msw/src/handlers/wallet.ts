@@ -26,7 +26,7 @@ export const getWallets = (url: string) =>
     return HttpResponse.json(walletListData);
   });
 
-export const handlers = [
+export const walletHandlers = [
   getWallets(BASE_LOCAL_ADMIN_URL),
   getWallets(BASE_API_AUTHENTICATED_URL),
   getWallets(BASE_API_URL),
