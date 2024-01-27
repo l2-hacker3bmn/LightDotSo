@@ -15,8 +15,9 @@
 
 "use client";
 
+import { useModals } from "@lightdotso/stores";
 import { useRouter } from "next/navigation";
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
 import type { FC, ReactNode } from "react";
 import { Modal } from "../modal";
 
@@ -26,13 +27,36 @@ import { Modal } from "../modal";
 
 interface ModalInterceptionProps {
   children: ReactNode;
+  footerContent?: ReactNode;
 }
 
 // -----------------------------------------------------------------------------
 // Component
 // -----------------------------------------------------------------------------
 
-export const ModalInterception: FC<ModalInterceptionProps> = ({ children }) => {
+export const ModalInterception: FC<ModalInterceptionProps> = ({
+  children,
+  footerContent,
+}) => {
+  // ---------------------------------------------------------------------------
+  // Stores
+  // ---------------------------------------------------------------------------
+
+  const {
+    isModalInterceptionVisible,
+    showInterceptionModal,
+    hideInterceptionModal,
+  } = useModals();
+
+  // ---------------------------------------------------------------------------
+  // Effect Hooks
+  // ---------------------------------------------------------------------------
+
+  useEffect(() => {
+    showInterceptionModal();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // ---------------------------------------------------------------------------
   // Next Hooks
   // ---------------------------------------------------------------------------
@@ -44,7 +68,11 @@ export const ModalInterception: FC<ModalInterceptionProps> = ({ children }) => {
   // ---------------------------------------------------------------------------
 
   const onDismiss = useCallback(() => {
-    router.back();
+    if (!isModalInterceptionVisible) {
+      hideInterceptionModal();
+      router.back();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router]);
 
   // ---------------------------------------------------------------------------
@@ -52,7 +80,11 @@ export const ModalInterception: FC<ModalInterceptionProps> = ({ children }) => {
   // ---------------------------------------------------------------------------
 
   return (
-    <Modal open={true} onClose={onDismiss}>
+    <Modal
+      footerContent={footerContent}
+      open={isModalInterceptionVisible}
+      onClose={onDismiss}
+    >
       {children}
     </Modal>
   );
