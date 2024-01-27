@@ -21,13 +21,13 @@ import { getSocketClient } from "../client";
 // GET
 // -----------------------------------------------------------------------------
 
-export const getBalances = async (
+export const getSocketBalances = async (
   {
     parameters,
   }: {
     parameters: {
-      query?: {
-        userAddress?: string;
+      query: {
+        userAddress: string;
       };
     };
   },
@@ -38,8 +38,8 @@ export const getBalances = async (
   return ResultAsync.fromPromise(
     client.GET("/v2/balances", {
       // @ts-ignore
-      next: { revalidate: 300, tags: [params?.query?.address] },
-      parameters,
+      next: { revalidate: 300, tags: [parameters?.query?.address] },
+      params: parameters,
     }),
     () => new Error("Database error"),
   ).andThen(({ data, response, error }) => {
