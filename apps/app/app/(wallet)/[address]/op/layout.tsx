@@ -55,9 +55,10 @@ export default function UserOperationLayout({
     <BannerSection
       title={TITLES.UserOperation.title}
       description={TITLES.UserOperation.description}
+      size="sm"
     >
       <HStackFull>
-        <BaseLayerWrapper>
+        <BaseLayerWrapper size="sm">
           <BasicPageWrapper>{children}</BasicPageWrapper>
         </BaseLayerWrapper>
       </HStackFull>

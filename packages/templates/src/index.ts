@@ -22,6 +22,8 @@ export {
 export { Footer } from "./footer";
 export { FooterButton } from "./footer-button";
 export { MobileAppDrawer } from "./mobile-app-drawer";
+export { Loading } from "./loading";
 export { Login } from "./login";
 export { Modal, useIsInsideModal } from "./modal";
 export { ModalInterception } from "./modal-interception";
+export { ModalSwiper } from "./modal-swiper";
