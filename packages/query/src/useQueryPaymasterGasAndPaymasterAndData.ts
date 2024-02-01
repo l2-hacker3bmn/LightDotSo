@@ -32,15 +32,7 @@ type PaymasterAndData = {
 };
 
 export const useQueryPaymasterGasAndPaymasterAndData = (
-  params: Omit<
-    UserOperation,
-    | "hash"
-    | "paymasterAndData"
-    | "signature"
-    | "callGasLimit"
-    | "verificationGasLimit"
-    | "preVerificationGas"
-  >,
+  params: Omit<UserOperation, "hash" | "paymasterAndData" | "signature">,
 ) => {
   // ---------------------------------------------------------------------------
   // Stores
@@ -60,18 +52,29 @@ export const useQueryPaymasterGasAndPaymasterAndData = (
     queryKeyHashFn: key => {
       return serialize(key);
     },
-    queryKey: queryKeys.user_operation.get_paymaster_gas_and_paymaster_and_data(
-      {
-        chainId: params.nonce,
-        nonce: params.nonce,
-        initCode: params.initCode,
-        sender: params.sender,
-        callData: params.callData,
-        maxFeePerGas: params.maxFeePerGas,
-        maxPriorityFeePerGas: params.maxPriorityFeePerGas,
-      },
-    ).queryKey,
+    queryKey: queryKeys.rpc.get_paymaster_gas_and_paymaster_and_data({
+      chainId: params.nonce,
+      nonce: params.nonce,
+      initCode: params.initCode,
+      sender: params.sender,
+      callData: params.callData,
+      callGasLimit: params.callGasLimit,
+      verificationGasLimit: params.verificationGasLimit,
+      preVerificationGas: params.preVerificationGas,
+      maxFeePerGas: params.maxFeePerGas,
+      maxPriorityFeePerGas: params.maxPriorityFeePerGas,
+    }).queryKey,
     queryFn: async () => {
+      if (
+        !params.callGasLimit ||
+        !params.verificationGasLimit ||
+        !params.preVerificationGas ||
+        !params.maxFeePerGas ||
+        !params.maxPriorityFeePerGas
+      ) {
+        return null;
+      }
+
       const res = await getPaymasterGasAndPaymasterAndData(
         Number(params.chainId) as number,
         [
@@ -81,10 +84,11 @@ export const useQueryPaymasterGasAndPaymasterAndData = (
             nonce: toHex(params.nonce),
             initCode: params.initCode,
             callData: params.callData,
-            signature: "0x",
-            callGasLimit: "0x44E1C0",
-            verificationGasLimit: "0x1C4B40",
-            preVerificationGas: "0x1C4B40",
+            signature:
+              "0x00010000000100013b31d8e3cafd8454ccaf0d4ad859bc76bbefbb7a7533197ca12fa852eba6a38a2e52c99c3b297f1935f9bfabb554176e65b601863cf6a80aa566930e0c05eef51c01",
+            callGasLimit: toHex(params.callGasLimit),
+            verificationGasLimit: toHex(params.verificationGasLimit),
+            preVerificationGas: toHex(params.preVerificationGas),
             maxFeePerGas: toHex(params.maxFeePerGas),
             maxPriorityFeePerGas: toHex(params.maxPriorityFeePerGas),
           },
