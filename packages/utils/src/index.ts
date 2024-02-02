@@ -22,5 +22,6 @@ export {
 } from "./chain";
 export { cn } from "./cn";
 export { debounce } from "./debounce";
+export { getEtherscanUrl } from "./etherscan";
 export { refineNumberFormat } from "./number";
 export { shortenAddress, shortenBytes32, shortenName } from "./shorten";
