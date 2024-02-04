@@ -17,6 +17,7 @@ export * from "./activity";
 export * from "./assetChange";
 export * from "./configuration";
 export * from "./notification";
+export * from "./simulation";
 export * from "./token";
 export * from "./tokenPrice";
 export * from "./transaction";
