@@ -14,6 +14,7 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 export { Banner } from "./banner";
+export { ConnectButton } from "./connect-button";
 export {
   DataTableColumnHeader,
   DataTableFacetedFilter,

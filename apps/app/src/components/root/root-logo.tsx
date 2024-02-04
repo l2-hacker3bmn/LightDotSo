@@ -15,6 +15,7 @@
 
 "use client";
 
+import { useAuth } from "@lightdotso/stores";
 import { LightLogo } from "@lightdotso/svg";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -26,6 +27,12 @@ import { usePathType } from "@/hooks";
 // -----------------------------------------------------------------------------
 
 export const RootLogo: FC = () => {
+  // ---------------------------------------------------------------------------
+  // Stores
+  // ---------------------------------------------------------------------------
+
+  const { address } = useAuth();
+
   // ---------------------------------------------------------------------------
   // Hooks
   // ---------------------------------------------------------------------------
@@ -45,14 +52,16 @@ export const RootLogo: FC = () => {
   return (
     <Link
       href={
-        pathType === "unauthenticated" || pathType === "demo"
+        typeof address === "undefined"
           ? "/"
-          : pathType === "authenticated"
-            ? "/wallets"
-            : // Get the wallet address from the path
-              // Address is the first part of the path
-              // e.g. /0x1234
-              `/${pathname.split("/")[1]}/overview`
+          : pathType === "unauthenticated" || pathType === "demo"
+            ? "/"
+            : pathType === "authenticated"
+              ? "/wallets"
+              : // Get the wallet address from the path
+                // Address is the first part of the path
+                // e.g. /0x1234
+                `/${pathname.split("/")[1]}/overview`
       }
       className="hover:rounded-md hover:bg-background-stronger"
     >

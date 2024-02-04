@@ -13,7 +13,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-import { getWalletSettings as getClientWalletSettigns } from "@lightdotso/client";
+import { getWalletSettings as getClientWalletSettings } from "@lightdotso/client";
 import type { WalletSettingsParams } from "@lightdotso/params";
 import "server-only";
 
@@ -30,7 +30,7 @@ export const preloadGetWalletSettings = (params: WalletSettingsParams) => {
 // -----------------------------------------------------------------------------
 
 export const getWalletSettings = async (params: WalletSettingsParams) => {
-  return getClientWalletSettigns(
+  return getClientWalletSettings(
     { params: { query: { address: params.address } } },
     "admin",
   );
