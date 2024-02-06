@@ -17,7 +17,7 @@ use crate::{
     constants::KAKI_USER_ID,
     error::RouteError,
     result::AppJsonResult,
-    routes::{token::types::Token, token_group::error::TokenGroupError},
+    routes::token::{error::TokenError, types::Token},
     sessions::get_user_id,
     state::AppState,
 };
@@ -52,7 +52,7 @@ pub struct PutQuery {
 #[serde(rename_all = "snake_case")]
 pub struct TokenUpdateRequestParams {
     /// The name of the wallet.
-    #[schema(example = "My Wallet", default = "My Wallet")]
+    #[schema(example = "My Token", default = "My Token")]
     pub name: Option<String>,
 }
 
@@ -94,7 +94,7 @@ pub(crate) async fn v1_token_update_handler(
 
     // If the authenticated user id is not `KAKI_USER_ID`, return an error.
     if auth_user_id != KAKI_USER_ID.to_string() {
-        return Err(RouteError::TokenGroupError(TokenGroupError::Unauthorized(format!(
+        return Err(RouteError::TokenError(TokenError::Unauthorized(format!(
             "Not authorized for {}",
             auth_user_id
         )))
