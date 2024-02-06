@@ -36,6 +36,7 @@ impl ToJson for UserOperationMessage {
     fn to_json(&self) -> String {
         let msg_value: Value = json!({
             "user_operation_hash": format!("{:?}", self.hash),
+            "chain_id": self.chain_id,
         });
 
         msg_value.to_string()
