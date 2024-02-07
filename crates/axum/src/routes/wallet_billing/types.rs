@@ -26,7 +26,7 @@ use utoipa::ToSchema;
 #[serde(rename_all = "snake_case")]
 pub(crate) struct WalletBilling {
     /// The wallet billing of the balance in USD.
-    pub balance_usd: f64,
+    pub id: String,
 }
 
 /// Optional WalletBilling root type.
@@ -34,7 +34,7 @@ pub(crate) struct WalletBilling {
 #[serde(rename_all = "snake_case")]
 pub(crate) struct WalletBillingOptional {
     /// The update query of wallet_billing of whether the testnet is enabled.
-    pub balance_usd: Option<f64>,
+    pub id: String,
 }
 
 // -----------------------------------------------------------------------------
@@ -44,6 +44,6 @@ pub(crate) struct WalletBillingOptional {
 /// Implement From<wallet_billing::Data> for WalletBilling.
 impl From<wallet_billing::Data> for WalletBilling {
     fn from(wallet_billing: wallet_billing::Data) -> Self {
-        Self { balance_usd: wallet_billing.balance_usd }
+        Self { id: wallet_billing.id }
     }
 }
