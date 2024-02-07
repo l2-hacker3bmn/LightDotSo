@@ -40,7 +40,7 @@ use utoipa::{IntoParams, ToSchema};
 #[derive(Debug, Deserialize, Default, IntoParams)]
 #[serde(rename_all = "snake_case")]
 #[into_params(parameter_in = Query)]
-pub struct PostQuery {
+pub struct PutQuery {
     /// The hash of the wallet settings.
     pub address: String,
 }
@@ -62,10 +62,10 @@ pub struct WalletSettingsUpdateRequestParams {
 
 /// Create a wallet_settings
 #[utoipa::path(
-        post,
+        put,
         path = "/wallet/settings/update",
         params(
-            PostQuery
+            PutQuery
         ),
         request_body = WalletSettingsUpdateRequestParams,
         responses(
@@ -77,7 +77,7 @@ pub struct WalletSettingsUpdateRequestParams {
     )]
 #[autometrics]
 pub(crate) async fn v1_wallet_settings_update_handler(
-    post_query: Query<PostQuery>,
+    put_query: Query<PutQuery>,
     State(state): State<AppState>,
     mut session: Session,
     Json(params): Json<WalletSettingsUpdateRequestParams>,
@@ -86,14 +86,14 @@ pub(crate) async fn v1_wallet_settings_update_handler(
     // Parse
     // -------------------------------------------------------------------------
 
-    // Get the post query.
-    let Query(post) = post_query;
+    // Get the put query.
+    let Query(put) = put_query;
 
-    // Parse the address from the post query.
-    let parsed_query_address: H160 = post.address.parse()?;
+    // Parse the address from the put query.
+    let parsed_query_address: H160 = put.address.parse()?;
     let checksum_address = to_checksum(&parsed_query_address, None);
 
-    // Get the wallet_settings from the post body.
+    // Get the wallet_settings from the put body.
     let wallet_settings = params.wallet_settings;
 
     // -------------------------------------------------------------------------
