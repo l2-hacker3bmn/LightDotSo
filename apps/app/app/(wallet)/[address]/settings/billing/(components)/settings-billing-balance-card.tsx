@@ -73,7 +73,7 @@ export const SettingsBillingBalanceCard: FC<
       footerContent={<SettingsBillingCardSubmitButton />}
     >
       <div className="flex text-lg">
-        <span>${walletBilling && walletBilling.id}</span>
+        <span>${walletBilling && walletBilling.billing?.balance_usd}</span>
       </div>
     </SettingsCard>
   );
