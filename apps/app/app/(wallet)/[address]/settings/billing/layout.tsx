@@ -22,8 +22,8 @@ import { TITLES } from "@/const";
 // -----------------------------------------------------------------------------
 
 export const metadata: Metadata = {
-  title: TITLES.Settings.subcategories.Billing.title,
-  description: TITLES.Settings.subcategories.Billing.description,
+  title: TITLES.WalletSettings.subcategories.Billing.title,
+  description: TITLES.WalletSettings.subcategories.Billing.description,
 };
 
 // -----------------------------------------------------------------------------
