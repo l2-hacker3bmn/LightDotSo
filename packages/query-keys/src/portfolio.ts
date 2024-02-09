@@ -17,8 +17,6 @@ import type { PortfolioParams } from "@lightdotso/params";
 import { createQueryKeys } from "@lukemorales/query-key-factory";
 import type { inferQueryKeys } from "@lukemorales/query-key-factory";
 
-/// <reference types="@tanstack/react-query" />
-
 // -----------------------------------------------------------------------------
 // Keys
 // -----------------------------------------------------------------------------
