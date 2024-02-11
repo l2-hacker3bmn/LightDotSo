@@ -15,16 +15,8 @@
 
 "use client";
 
+import { InvokeButton } from "@lightdotso/elements";
 import { useMutationQueueToken } from "@lightdotso/query";
-import {
-  ButtonIcon,
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-  TooltipProvider,
-} from "@lightdotso/ui";
-import { DotsHorizontalIcon } from "@radix-ui/react-icons";
-import { RefreshCcw } from "lucide-react";
 import type { FC } from "react";
 import type { Address } from "viem";
 import invokePortfolioAction from "@/actions/invokePortfolioAction";
@@ -57,30 +49,13 @@ export const OverviewInvokeButton: FC<OverviewInvokeButtonProps> = ({
   // ---------------------------------------------------------------------------
 
   return (
-    <TooltipProvider>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <span>
-            <ButtonIcon
-              variant="shadow"
-              onClick={async () => {
-                invokePortfolioAction(address as Address);
+    <InvokeButton
+      isLoading={isLoadingQueueToken}
+      onClick={async () => {
+        invokePortfolioAction(address as Address);
 
-                await queueToken();
-              }}
-            >
-              {isLoadingQueueToken ? (
-                <DotsHorizontalIcon className="size-4" />
-              ) : (
-                <RefreshCcw className="size-4" />
-              )}
-            </ButtonIcon>
-          </span>
-        </TooltipTrigger>
-        <TooltipContent>
-          <p>Refresh</p>
-        </TooltipContent>
-      </Tooltip>
-    </TooltipProvider>
+        await queueToken();
+      }}
+    />
   );
 };
