@@ -16,15 +16,20 @@
 "use client";
 
 import { InvokeButton } from "@lightdotso/elements";
-import { useMutationQueueUserOperation } from "@lightdotso/query";
+import {
+  useMutationQueueUserOperation,
+  useMutationUserOperationSend,
+  useQueryUserOperation,
+} from "@lightdotso/query";
 import type { FC } from "react";
-import type { Hex } from "viem";
+import type { Address, Hex } from "viem";
 
 // -----------------------------------------------------------------------------
 // Props
 // -----------------------------------------------------------------------------
 
 interface OpInvokeButtonProps {
+  address: Address;
   userOperationHash: Hex;
 }
 
@@ -33,6 +38,7 @@ interface OpInvokeButtonProps {
 // -----------------------------------------------------------------------------
 
 export const OpInvokeButton: FC<OpInvokeButtonProps> = ({
+  address,
   userOperationHash,
 }) => {
   // ---------------------------------------------------------------------------
@@ -44,6 +50,14 @@ export const OpInvokeButton: FC<OpInvokeButtonProps> = ({
       address: userOperationHash,
     });
 
+  const { userOperation } = useQueryUserOperation({
+    hash: userOperationHash,
+  });
+
+  const { userOperationSend } = useMutationUserOperationSend({
+    address,
+  });
+
   // ---------------------------------------------------------------------------
   // Render
   // ---------------------------------------------------------------------------
@@ -51,7 +65,13 @@ export const OpInvokeButton: FC<OpInvokeButtonProps> = ({
   return (
     <InvokeButton
       isLoading={isLoadingQueueUserOperation}
-      onClick={() => queueUserOperation({ hash: userOperationHash })}
+      onClick={() => {
+        queueUserOperation({ hash: userOperationHash });
+
+        if (userOperation) {
+          userOperationSend(userOperation);
+        }
+      }}
     />
   );
 };
