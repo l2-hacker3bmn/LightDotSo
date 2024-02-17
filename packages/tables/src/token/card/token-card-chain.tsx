@@ -15,6 +15,7 @@
 "use client";
 
 import type { TokenData } from "@lightdotso/data";
+import { ChainStack } from "@lightdotso/elements";
 import type { FC } from "react";
 import { ChainCard } from "../../(components)/card";
 
@@ -22,18 +23,35 @@ import { ChainCard } from "../../(components)/card";
 // Props
 // -----------------------------------------------------------------------------
 
-type TokenCardChainProps = { token: TokenData };
+type TokenCardChainProps = {
+  token: TokenData;
+  isGrouped?: boolean;
+  leafTokens?: TokenData[];
+};
 
 // -----------------------------------------------------------------------------
 // Component
 // -----------------------------------------------------------------------------
 
 export const TokenCardChain: FC<TokenCardChainProps> = ({
-  token: { chain_id },
+  token,
+  isGrouped,
+  leafTokens,
 }) => {
   // ---------------------------------------------------------------------------
   // Render
   // ---------------------------------------------------------------------------
 
-  return <ChainCard chain_id={chain_id} />;
+  if (isGrouped && leafTokens) {
+    // Get the grouped tokens w/ the same group
+    const chainIds = leafTokens.map(t => t.chain_id);
+
+    if (!chainIds) {
+      return null;
+    }
+
+    return <ChainStack chainIds={chainIds} />;
+  }
+
+  return <ChainCard chain_id={token?.chain_id} />;
 };
