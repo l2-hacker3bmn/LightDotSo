@@ -16,7 +16,9 @@
 
 import type { TokenData } from "@lightdotso/data";
 import { Number } from "@lightdotso/ui";
+import { isTestnet } from "@lightdotso/utils";
 import type { FC } from "react";
+import { NotAvailableTestnetCard } from "../../(components)/card";
 
 // -----------------------------------------------------------------------------
 // Props
@@ -29,11 +31,15 @@ type TokenCardBalanceProps = { token: TokenData };
 // -----------------------------------------------------------------------------
 
 export const TokenCardBalance: FC<TokenCardBalanceProps> = ({
-  token: { balance_usd },
+  token: { balance_usd, chain_id },
 }) => {
   // ---------------------------------------------------------------------------
   // Render
   // ---------------------------------------------------------------------------
+
+  if (isTestnet(chain_id)) {
+    return <NotAvailableTestnetCard entityName="Balance" />;
+  }
 
   return (
     <Number value={balance_usd} prefix="$" variant="neutral" size="balance" />
