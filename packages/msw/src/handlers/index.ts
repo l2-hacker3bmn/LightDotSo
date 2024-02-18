@@ -15,6 +15,7 @@
 import { rpcHandlers } from "./rpc";
 import { simulationHandlers } from "./simulation";
 import { socketHandlers } from "./socket";
+import { tokenHandlers } from "./token";
 import { tokenPriceHandlers } from "./token_price";
 import { walletHandlers } from "./wallet";
 
@@ -23,5 +24,6 @@ export const handlers = [
   ...rpcHandlers,
   ...simulationHandlers,
   ...socketHandlers,
+  ...tokenHandlers,
   ...walletHandlers,
 ];
