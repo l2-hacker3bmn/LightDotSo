@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import type { Address } from "viem";
-import { CreateTransaction } from "@/app/(wallet)/[address]/create/(components)/create-transaction";
+import { CreateTransactionDialog } from "@/app/(wallet)/[address]/create/(components)/create-transaction-dialog";
 import { handler } from "@/handlers/[address]/create/handler";
 import { preloader } from "@/preloaders/[address]/create/preloader";
 
@@ -50,7 +50,7 @@ export default async function Page({ params, searchParams }: PageProps) {
   // ---------------------------------------------------------------------------
 
   return (
-    <CreateTransaction
+    <CreateTransactionDialog
       address={params.address as Address}
       userOperations={userOperations}
     />

@@ -21,6 +21,7 @@ import type { ReactNode } from "react";
 type RootLayoutProps = {
   children: ReactNode;
   create: ReactNode;
+  deposit: ReactNode;
   op: ReactNode;
   send: ReactNode;
 };
@@ -32,6 +33,7 @@ type RootLayoutProps = {
 export default function RootLayout({
   children,
   create,
+  deposit,
   op,
   send,
 }: RootLayoutProps) {
@@ -43,6 +45,7 @@ export default function RootLayout({
     <>
       {children}
       {create}
+      {deposit}
       {op}
       {send}
     </>
