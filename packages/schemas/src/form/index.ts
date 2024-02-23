@@ -18,6 +18,8 @@ export type {
   ConfirmFormConfiguration,
 } from "./confirmForm";
 export { confirmFormConfigurationSchema } from "./confirmForm";
+export type { DevFormConfiguration } from "./devForm";
+export { devFormConfigurationSchema } from "./devForm";
 export {
   newFormSchema,
   newFormConfirmSchema,
