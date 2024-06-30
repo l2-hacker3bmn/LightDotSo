@@ -16,4 +16,9 @@
 // Types
 // -----------------------------------------------------------------------------
 
-export type Group = "authenticated" | "demo" | "unauthenticated" | "wallet";
+export type Group =
+  | "authenticated"
+  | "demo"
+  | "unauthenticated"
+  | "wallet"
+  | "swap";
