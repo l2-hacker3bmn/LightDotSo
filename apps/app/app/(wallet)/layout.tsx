@@ -36,6 +36,7 @@ type RootLayoutProps = {
   deposit: ReactNode;
   op: ReactNode;
   send: ReactNode;
+  swap: ReactNode;
 };
 
 // -----------------------------------------------------------------------------
@@ -48,6 +49,7 @@ export default function RootLayout({
   deposit,
   op,
   send,
+  swap,
 }: RootLayoutProps) {
   // ---------------------------------------------------------------------------
   // Render
@@ -60,6 +62,7 @@ export default function RootLayout({
       {deposit}
       {op}
       {send}
+      {swap}
     </>
   );
 }
