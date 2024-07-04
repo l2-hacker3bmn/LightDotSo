@@ -27,6 +27,12 @@ export const auth = createQueryKeys("auth", {
   session: (params: AuthParams) => ({
     queryKey: [{ params: params }],
   }),
+  logout: () => ({
+    queryKey: ["logout"],
+  }),
+  verify: () => ({
+    queryKey: ["verify"],
+  }),
 });
 
 // -----------------------------------------------------------------------------
