@@ -45,7 +45,9 @@ export async function generateMetadata({
   // Reader
   // ---------------------------------------------------------------------------
 
-  const proposal = await reader.collections.proposals.read(params.slug);
+  const proposal = await reader.collections.proposals.read(
+    params.slug.replace("/proposals/", ""),
+  );
   if (!proposal) {
     return notFound();
   }
@@ -71,7 +73,9 @@ export default async function Page({ params }: { params: { slug: string } }) {
   // Reader
   // ---------------------------------------------------------------------------
 
-  const proposal = await reader.collections.proposals.read(params.slug);
+  const proposal = await reader.collections.proposals.read(
+    params.slug.replace("/proposals/", ""),
+  );
   if (!proposal) {
     return notFound();
   }
