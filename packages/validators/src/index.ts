@@ -16,3 +16,4 @@ export { validateAddress } from "./address";
 export { validateHex } from "./hex";
 export { validateNumber } from "./number";
 export { validateUserOperationHash } from "./userOperation";
+export { validateUserOperationMerkleRoot } from "./userOperationMerkleRoot";
