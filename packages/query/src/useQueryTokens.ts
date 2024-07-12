@@ -74,7 +74,7 @@ export const useQueryTokens = (params: TokenListParams) => {
               limit: params.limit,
               offset: params.offset,
               group: params.group,
-              chain_ids: params.chain_ids,
+              chain_ids: params.chain_ids?.join(","),
             },
           },
         },
