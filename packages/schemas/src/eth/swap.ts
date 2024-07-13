@@ -21,6 +21,7 @@ import { erc20 } from "./asset";
 
 export const swap = z.object({
   token: erc20
+    .omit({ quantity: true })
     .merge(
       z.object({
         symbol: z.string().optional(),
