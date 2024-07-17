@@ -17,3 +17,4 @@ export type { Banner } from "./banner";
 export type { Execution, ExecutionWithChainId } from "./execution";
 export type { SubCategory, CategoryObject } from "./category";
 export type { Tab } from "./tab";
+export type { TokenAmount } from "./token";

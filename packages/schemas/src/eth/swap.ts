@@ -25,6 +25,8 @@ export const swap = z.object({
   chainId: z.number().optional(),
   /// The quantity of the token to swap in number format. (user input)
   quantity: z.number().optional(),
+  /// The group ID of the token group.
+  groupId: z.string().optional(),
 });
 
 // -----------------------------------------------------------------------------
