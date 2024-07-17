@@ -37,9 +37,5 @@ export default async function Page() {
   // Render
   // ---------------------------------------------------------------------------
 
-  return (
-    <div className="flex w-full justify-center p-4">
-      <SwapDialog className="max-w-lg" />
-    </div>
-  );
+  return <SwapDialog />;
 }
