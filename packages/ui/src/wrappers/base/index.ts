@@ -13,3 +13,4 @@
 // limitations under the License.
 
 export { baseWidthWrapper, baseHeightWrapper } from "./base-wrapper";
+export { minimalWidthWrapper, minimalHeightWrapper } from "./minimal-wrapper";
