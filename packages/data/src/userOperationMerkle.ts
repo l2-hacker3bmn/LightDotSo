@@ -20,7 +20,6 @@ import type { UserOperationMerkleProofData } from "./userOperationMerkleProof";
 // -----------------------------------------------------------------------------
 
 export type UserOperationMerkleData = {
-  id: string;
   root: string;
   user_operations: UserOperationData[];
   proofs: UserOperationMerkleProofData[];
