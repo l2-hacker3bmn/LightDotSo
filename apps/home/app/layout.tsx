@@ -14,6 +14,7 @@
 
 import "@lightdotso/styles/global.css";
 import { Footer, Root } from "@lightdotso/templates";
+import { ThemeProvider } from "@lightdotso/ui";
 import type { ReactNode } from "react";
 
 // -----------------------------------------------------------------------------
@@ -32,7 +33,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <Root>
       {children}
-      <Footer />
+      <ThemeProvider attribute="class" forcedTheme="dark">
+        <Footer />
+      </ThemeProvider>
     </Root>
   );
 }
