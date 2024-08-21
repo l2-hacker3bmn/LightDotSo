@@ -17,6 +17,7 @@ import { Ecosystem } from "@/app/(sections)/ecosystem";
 import { Features } from "@/app/(sections)/features";
 import { Hero } from "@/app/(sections)/hero";
 import { Introduction } from "@/app/(sections)/introduction";
+import { Swap } from "@/app/(sections)/swap";
 import { Unified } from "@/app/(sections)/unified";
 import { Header } from "@/components/header";
 
@@ -29,6 +30,7 @@ export default function Page() {
     <div>
       <Header />
       <Hero />
+      <Swap />
       <Introduction />
       <Unified />
       <Features />
