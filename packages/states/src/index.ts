@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-export { AuthState } from "./auth-state";
-export { FormState } from "./form-state";
-export { QueueState } from "./queue-state";
-export { UserOperationState } from "./user-operation-state";
+export { AuthState } from "./auth";
+export { FormState } from "./form";
+export { QueueState } from "./queue";
+export { UserOperationState } from "./user-operation";
