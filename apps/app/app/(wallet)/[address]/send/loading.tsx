@@ -12,8 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { DataTable } from "@/app/(wallet)/[address]/owners/(components)/data-table/data-table";
-import { TableSectionWrapper } from "@lightdotso/ui";
+import { Skeleton } from "@lightdotso/ui";
 
 // -----------------------------------------------------------------------------
 // Loading
@@ -21,9 +20,5 @@ import { TableSectionWrapper } from "@lightdotso/ui";
 
 // biome-ignore lint/style/noDefaultExport: <explanation>
 export default function Loading() {
-  return (
-    <TableSectionWrapper>
-      <DataTable isLoading data={[]} columns={[]} />
-    </TableSectionWrapper>
-  );
+  return <Skeleton className="h-96 w-full" />;
 }
