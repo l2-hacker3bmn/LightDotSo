@@ -20,5 +20,5 @@ import { OverviewList } from "@/app/(wallet)/[address]/overview/(components)/ove
 
 // biome-ignore lint/style/noDefaultExport: <explanation>
 export default function Loading() {
-  <OverviewList isLoading address={null} />;
+  return <OverviewList isLoading address={null} />;
 }
