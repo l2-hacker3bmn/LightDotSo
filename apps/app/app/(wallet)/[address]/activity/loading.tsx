@@ -12,8 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { DataTable } from "@/app/(wallet)/[address]/activity/(components)/data-table/data-table";
+"use client";
+
+import { ActivityTable } from "@lightdotso/tables/activity";
 import { activityColumns } from "@lightdotso/tables/activity/columns";
+import { TableSectionWrapper } from "@lightdotso/ui/wrappers";
 
 // -----------------------------------------------------------------------------
 // Loading
@@ -22,6 +25,13 @@ import { activityColumns } from "@lightdotso/tables/activity/columns";
 // biome-ignore lint/style/noDefaultExport: <explanation>
 export default function Loading() {
   return (
-    <DataTable isLoading data={[]} columns={activityColumns} pageCount={1} />
+    <TableSectionWrapper>
+      <ActivityTable
+        isLoading
+        data={[]}
+        columns={activityColumns}
+        pageSize={10}
+      />
+    </TableSectionWrapper>
   );
 }
