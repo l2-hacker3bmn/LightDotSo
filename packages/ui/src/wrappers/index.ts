@@ -20,6 +20,7 @@ export {
 } from "./base";
 export {
   BaseLayerWrapper,
+  baseLayerWrapperVariants,
   LargeLayerWrapper,
   MiddleLayerWrapper,
 } from "./layer";
