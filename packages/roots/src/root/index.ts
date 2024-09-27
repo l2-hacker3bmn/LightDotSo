@@ -12,4 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-export { Root } from "./root";
+export { InnerRoot, Root } from "./root";
+export { RootDevWrapper } from "./root-dev-wrapper";
+export { RootWrapper } from "./root-wrapper";
