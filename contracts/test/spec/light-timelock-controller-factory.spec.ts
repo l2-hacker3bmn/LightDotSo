@@ -22,12 +22,11 @@ test("LightTimelockControllerFactory: Correct humanReadableAbi", () => {
   ).toMatchInlineSnapshot(`
     [
       "constructor()",
-      "error LightProtocolControllerAddressZero()",
-      "error LightWalletAddressZero()",
+      "error WalletAddressZero()",
       "function NAME() view returns (string)",
       "function VERSION() view returns (string)",
-      "function createTimelockController(address lightWallet, address lightProtocolController, bytes32 salt) returns (address ret)",
-      "function getAddress(address lightWallet, address lightProtocolController, bytes32 salt) view returns (address)",
+      "function createTimelockController(address wallet, bytes32 salt) returns (address ret)",
+      "function getAddress(address wallet, bytes32 salt) view returns (address)",
       "function timelockImplementation() view returns (address)",
     ]
   `);
