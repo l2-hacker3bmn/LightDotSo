@@ -21,9 +21,9 @@ import { z } from "zod";
 export const userOperation = z.object({
   chainId: z.bigint(),
   hash: z.string(),
+  sender: z.string(),
   nonce: z.bigint(),
   initCode: z.string(),
-  sender: z.string(),
   callData: z.string(),
   callGasLimit: z.bigint(),
   verificationGasLimit: z.bigint(),
