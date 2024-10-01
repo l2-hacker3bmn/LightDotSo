@@ -18,5 +18,14 @@ export {
   isEntryPointV06LightWalletFactoryImplementation,
   isEntryPointV07LightWalletFactoryImplementation,
 } from "./contracts";
-export { decodePaymasterAndData } from "./paymaster";
+export {
+  decodeInitCodeToFactoryAndFactoryData,
+  encodeFactoryAndFactoryDataToInitCode,
+} from "./factory";
+export {
+  decodePaymasterAndData,
+  decodePackedPaymasterAndData,
+  encodePackedPaymasterAndData,
+} from "./paymaster";
 export { generatePartialUserOperations } from "./partial-user-operations";
+export { toHexPadded } from "./utils";
