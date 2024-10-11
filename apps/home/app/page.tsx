@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { Header } from "../src/components/header";
+import { Header } from "@/components/header";
 import { Cta } from "./(sections)/cta";
 import { Ecosystem } from "./(sections)/ecosystem";
 import { Features } from "./(sections)/features";
