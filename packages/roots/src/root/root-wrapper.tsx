@@ -24,6 +24,16 @@ import type { FC } from "react";
 // Dynamic UI
 // -----------------------------------------------------------------------------
 
+const PostHogPageView = dynamic(
+  () =>
+    import("@lightdotso/ui/providers/posthog").then(
+      (mod) => mod.PostHogPageView,
+    ),
+  {
+    ssr: false,
+  },
+);
+
 const Toaster = dynamic(
   () =>
     import("@lightdotso/ui/components/toast").then((mod) => ({
@@ -41,6 +51,8 @@ const Toaster = dynamic(
 export const RootWrapper: FC = () => {
   return (
     <>
+      {/* Script */}
+      <PostHogPageView />
       {/* UI */}
       <Toaster />
     </>
